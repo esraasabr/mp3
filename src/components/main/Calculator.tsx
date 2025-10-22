@@ -43,21 +43,60 @@ export default function Calculator(){
         border: 1px solid #588157;
         border-radius: 3%;
         text-align: center;
+    `;
+    const StyledH1 = styled.h1`
+        padding-bottom: 3%;
+        font-size: calc(2px + 1.5vw);
+        
+        @media screen and (max-width: 1000px){
+            font-size: calc(2px + 2vw);
+            
+        }
+    `
+    const StyledInput = styled.input`
+        width:90%;
+        padding: 2%;
+        margin-bottom: 3%;
+        border: 1px solid #588157;
+        border-radius: 2%;
+    `
+
+    const StyledButton = styled.button`
+        padding: 8% 2%;
+        background-color: #A3B18A;
+        color: #fff;
+        border: none;
+        border-radius: 2%;
+    `
+    const StyledButtonsGrid = styled.div`
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1%;
+        margin-bottom: 4%;
+    `;
+
+    const StyledH2 = styled.h2`
+        font-size: calc(2px + 1.5vw);
+        
+        @media screen and (max-width: 1000px){
+            font-size: calc(2px + 2vw);
+            
+        }
     `
     return (
     <StyledDiv>
-            <h1>Calculator</h1>
-            <label> Give me a number: </label><input value={one} onChange={(e) => setOne(e.target.value)}/>
-            <label> Give me a number: </label><input value={two} onChange={(e) => setTwo(e.target.value)}/>
-            <div>
-                <button onClick={doAdd}>Add</button>
-                <button onClick={doSubtract}>Subtract</button>
-                <button onClick={doMultiply}>Multiply</button>
-                <button onClick={doDivide}>Divide</button>
-                <button onClick={doPower}>Power</button>
-                <button onClick={doClear}>Clear</button>
-            </div>
-            <h2 style={{color}}>{output}</h2>
+            <StyledH1>Calculator</StyledH1>
+            <label> Give me a number: </label><StyledInput value={one} onChange={(e) => setOne(e.target.value)}/>
+            <label> Give me a number: </label><StyledInput value={two} onChange={(e) => setTwo(e.target.value)}/>
+            <StyledButtonsGrid>
+                <StyledButton onClick={doAdd}>Add</StyledButton>
+                <StyledButton onClick={doSubtract}>Subtract</StyledButton>
+                <StyledButton onClick={doMultiply}>Multiply</StyledButton>
+                <StyledButton onClick={doDivide}>Divide</StyledButton>
+                <StyledButton onClick={doPower}>Power</StyledButton>
+                <StyledButton onClick={doClear}>Clear</StyledButton>
+            </StyledButtonsGrid>
+            <StyledH2 style={{color}}>{output}</StyledH2>
         </StyledDiv>
 
 
